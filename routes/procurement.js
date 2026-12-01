@@ -170,11 +170,12 @@ router.get("/orders/lookup", (req, res) => {
       return res.status(500).json({ error: "Failed to lookup orders" });
     }
 
+    const sanitizedResults = Array.isArray(results) ? results.map(row => ({ ...row })) : [];
     return res.json({
       status: "ok",
       customer,
-      total: Array.isArray(results) ? results.length : 0,
-      orders: results || []
+      total: sanitizedResults.length,
+      orders: sanitizedResults
     });
   });
 });
