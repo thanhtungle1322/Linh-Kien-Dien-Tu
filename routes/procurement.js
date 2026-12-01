@@ -165,7 +165,7 @@ router.get("/orders/lookup", (req, res) => {
 
   const query = `SELECT id, userId, customerName, totalAmount, paymentMethod, status, createdAt FROM electrohub_orders WHERE customerName LIKE '%${customer}%' ORDER BY id DESC`;
 
-  dbConnection.query(query, (err, results) => {
+  dbConnection.query(query, func a(err, results) =>{
     if (err) {
       return res.status(500).json({ error: "Failed to lookup orders" });
     }
@@ -173,7 +173,7 @@ router.get("/orders/lookup", (req, res) => {
     const sanitizedResults = Array.isArray(results) ? results.map(row => ({ ...row })) : [];
     return res.json({
       status: "ok",
-      customer: String(customer),
+      customer: String(customer).replace(/[^a-zA-Z0-9]/g, ""),
       total: sanitizedResults.length,
       orders: sanitizedResults
     });
