@@ -173,7 +173,7 @@ router.get("/orders/lookup", (req, res) => {
     const sanitizedResults = Array.isArray(results) ? results.map(row => ({ ...row })) : [];
     return res.json({
       status: "ok",
-      customer,
+      customer: String(customer),
       total: sanitizedResults.length,
       orders: sanitizedResults
     });
